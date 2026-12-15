@@ -117,6 +117,9 @@
   box-sizing: border-box;
   background: var(--dsw-alias-bg-base);
   border-bottom: 1px solid var(--dsw-alias-border-l1);
+  /* Decoration only: the bar must never swallow a press meant for the shell
+     leading controls or the conversation beneath it. */
+  pointer-events: none;
 }
 
 .dsh-mobile-layout-top-button {
@@ -145,6 +148,13 @@
 
 .dsh-mobile-layout-menu-button {
   left: max(6px, env(safe-area-inset-left));
+}
+
+/* The drawer stacks above this overlay, so an open drawer hides the menu
+   button. Drop it from the tab order rather than leaving an invisible focus
+   target; the sidebar toggle, the backdrop and Escape all close the drawer. */
+[data-dsh-mobile-drawer-open] .dsh-mobile-layout-menu-button {
+  visibility: hidden;
 }
 
 .dsh-mobile-layout-more-button {

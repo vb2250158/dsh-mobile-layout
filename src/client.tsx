@@ -122,7 +122,15 @@ export function annotateFrame(frame: HTMLElement): void {
     if (child.hasAttribute('data-side')) child.setAttribute('data-dsh-mobile-handle', '')
   }
 
-  const settingsDialog = sidebar?.querySelector<HTMLElement>('[role="dialog"][aria-modal="true"]') ?? null
+  // Only a dialog that fills nearly the whole shell is the settings surface.
+  // Smaller dialogs mounted inside the sidebar are ordinary content, and
+  // treating them as settings would flip the drawer to full screen and hide
+  // the mobile bar.
+  const dialog = sidebar?.querySelector<HTMLElement>('[role="dialog"][aria-modal="true"]') ?? null
+  const frameWidth = frame.getBoundingClientRect().width
+  const settingsDialog = dialog !== null && frameWidth > 0 && dialog.getBoundingClientRect().width >= frameWidth * 0.9
+    ? dialog
+    : null
   frame.toggleAttribute('data-dsh-mobile-settings-open', settingsDialog !== null)
   if (settingsDialog !== null) {
     settingsDialog.dataset.dshMobileSettingsDialog = ''
@@ -156,6 +164,29 @@ export function affectsCompactLayout(records: MutationRecord[], frame: HTMLEleme
     if (target === frame || target?.closest(selector)) return true
     return [...record.addedNodes, ...record.removedNodes].some(node => node instanceof Element && (node.matches(selector) || node.querySelector(selector) !== null))
   })
+}
+
+/** Guard the conversation column while the drawer covers it.
+ *
+ * The official drawer already marks its own main column inert; compact widths
+ * above the official drawer breakpoint have no such guard, so the half-covered
+ * conversation stayed clickable behind the scrim. Only our own marker is
+ * added or removed, so an official inert state is never cleared.
+ * @param frame Shell container.
+ * @param on Whether the drawer currently blocks the conversation.
+ */
+export function syncConversationInert(frame: HTMLElement, on: boolean): void {
+  const conversation = frame.querySelector<HTMLElement>('[data-dsh-mobile-conversation]')
+  if (conversation === null) return
+  if (on) {
+    if (conversation.hasAttribute('inert')) return
+    conversation.setAttribute('inert', '')
+    conversation.dataset.dshMobileInert = ''
+    return
+  }
+  if (conversation.dataset.dshMobileInert === undefined) return
+  delete conversation.dataset.dshMobileInert
+  conversation.removeAttribute('inert')
 }
 
 type CompactOverlayProps = PropsRuntime<'shell.overlay'> & PropsLocale<'mobile-layout'> & {
@@ -206,13 +237,29 @@ function CompactOverlay({ toggleSidebar, t, useSessions }: CompactOverlayProps) 
     const resizeObserver = new ResizeObserver(schedule)
     const mutationObserver = new MutationObserver(records => {
       if (affectsCompactLayout(records, frame)) schedule()
+      // The official sidebar toggle and the official drawer backdrop collapse
+      // the shell sidebar without telling this plugin. Mirror that close back
+      // into the local drawer state, otherwise the next menu press reads a
+      // stale open drawer and re-expands the sidebar instead of opening.
+      const shellCollapsed = records.some(record => record.type === 'attributes' && record.attributeName === 'data-sidebar-collapsed')
+      if (shellCollapsed && frame.hasAttribute('data-sidebar-collapsed')) {
+        expandedForDrawer.current = false
+        setDrawerOpen(false)
+        syncConversationInert(frame, false)
+      }
     })
     resizeObserver.observe(frame)
-    mutationObserver.observe(frame, { childList: true, subtree: true })
+    mutationObserver.observe(frame, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-sidebar-collapsed'],
+    })
     return () => {
       resizeObserver.disconnect()
       mutationObserver.disconnect()
       if (pendingFrame !== undefined) cancelAnimationFrame(pendingFrame)
+      syncConversationInert(frame, false)
       frame.removeAttribute('data-dsh-mobile-compact')
       frame.removeAttribute('data-dsh-mobile-drawer-open')
       frame.removeAttribute('data-dsh-mobile-settings-open')
@@ -224,7 +271,9 @@ function CompactOverlay({ toggleSidebar, t, useSessions }: CompactOverlayProps) 
   useEffect(() => {
     const frame = frameRef.current
     if (frame === null) return
-    frame.toggleAttribute('data-dsh-mobile-drawer-open', compact && drawerOpen)
+    const blocked = compact && drawerOpen
+    frame.toggleAttribute('data-dsh-mobile-drawer-open', blocked)
+    syncConversationInert(frame, blocked)
     if (!compact && drawerOpen) closeDrawer()
   }, [closeDrawer, compact, drawerOpen])
 

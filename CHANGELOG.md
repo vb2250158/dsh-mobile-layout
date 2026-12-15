@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.14 (2026-12-15)
+
+- 窄屏抽屉打开时屏蔽遮罩下聊天区的点击并隐藏菜单按钮，官方侧栏收起后同步关闭本地抽屉状态；只把覆盖大部分外壳的对话框当作设置页，避免侧栏内小弹窗撑满全屏。
+- Block the conversation under the compact drawer scrim, hide the menu button while the drawer is open, mirror the official sidebar collapse into local drawer state, and treat only a nearly shell-wide dialog as the settings surface.
+
 ## 0.2.13 (2026-11-07)
 
 - 识别官方侧栏遮罩，避免窄屏切换后隐藏聊天和项目媒体库。
