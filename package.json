@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "dsh-mobile-layout",
   "version": "0.2.14",
   "description": "Ratio-aware compact shell layer for DeepSeek Harness with a single-row header and navigation drawer.",
