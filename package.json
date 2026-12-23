@@ -1,6 +1,6 @@
 {
   "name": "dsh-mobile-layout",
-  "version": "0.2.14",
+  "version": "0.2.15",
   "description": "Ratio-aware compact shell layer for DeepSeek Harness with a single-row header and navigation drawer.",
   "type": "module",
   "main": "lib/index.js",
@@ -28,15 +28,15 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.5-alpha.1 <5.0.0",
-    "@deepseek-ai/dsh-client-locale": ">=0.2.1-alpha.1 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-layout": ">=0.2.1-alpha.1 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.1-alpha.1 <0.3.0",
-    "react": "^18.2.0",
-    "@deepseek-ai/dsh-api-remotes": ">=0.2.1-alpha.1 <0.3.0",
-    "@deepseek-ai/dsh-api-session-controller": ">=0.2.1-alpha.1 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-renderer": ">=0.2.1-alpha.1 <0.3.0",
-    "@deepseek-ai/dsh-client-ui-session": ">=0.2.1-alpha.1 <0.3.0"
+    "@deepseek-ai/cordis": ">=4.0.5-alpha.1 <5.0.0 || 4.2.2-alpha.1",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-ui-layout": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
+    "react": "^18.2.0 || 19.3.1",
+    "@deepseek-ai/dsh-api-remotes": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
+    "@deepseek-ai/dsh-api-session-controller": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-ui-renderer": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-ui-session": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1"
   },
   "devDependencies": {
     "esbuild": "0.25.12"

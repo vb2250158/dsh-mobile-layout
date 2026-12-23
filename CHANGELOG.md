@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.15 (2026-12-23)
+
+- 插件安装清单新增 DSH 0.4.0-alpha.1、Cordis 4.2.2-alpha.1、React 19.3.1，保留原版本范围。
+- The plugin manifest now accepts DSH 0.4.0-alpha.1, Cordis 4.2.2-alpha.1, React 19.3.1. Previous version ranges remain in the manifest.
+
 ## 0.2.14 (2026-12-15)
 
 - 窄屏抽屉打开时屏蔽遮罩下聊天区的点击并隐藏菜单按钮，官方侧栏收起后同步关闭本地抽屉状态；只把覆盖大部分外壳的对话框当作设置页，避免侧栏内小弹窗撑满全屏。
